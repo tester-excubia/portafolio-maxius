@@ -1,0 +1,49 @@
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Permisos que necesita el GITHUB_TOKEN del flujo para desplegar en Pages.
+#
+# Requisito previo (una sola vez, fuera de este flujo): GitHub Pages debe estar
+# activado en el repositorio con «Source: GitHub Actions»
+# (Settings -> Pages -> Build and deployment -> Source: GitHub Actions).
+#
+# Este flujo NO activa Pages por sí solo: el input `enablement: true` de
+# actions/configure-pages exige un token distinto de GITHUB_TOKEN: un PAT
+# clásico con scope `repo`, o un token de permisos finos o de GitHub App con
+# los permisos `pages: write` Y `administration: write` (ambos obligatorios
+# para crear el sitio de Pages). Por eso aquí no se usa.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v7
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Empaquetar el sitio
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+          include-hidden-files: true
+
+      - name: Desplegar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
