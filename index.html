@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portafolio de @maxiusofmaximus · 64 proyectos públicos</title>
+  <meta name="description" content="Portafolio web con todos los proyectos públicos de github.com/maxiusofmaximus: agentes de IA, videojuegos, seguridad, apps de escritorio, web y aprendizaje.">
+  <meta name="author" content="maxiusofmaximus">
+  <meta name="theme-color" content="#07090f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portafolio de @maxiusofmaximus">
+  <meta property="og:description" content="64 repositorios públicos: IA y agentes, videojuegos, seguridad, escritorio, web y aprendizaje.">
+  <meta property="og:url" content="https://tester-excubia.github.io/portafolio-maxius/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    /* Aplica el tema guardado antes de pintar para evitar parpadeos. */
+    (function () {
+      try {
+        var saved = localStorage.getItem("maxius-portafolio-theme");
+        if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#proyectos">Saltar a los proyectos</a>
+
+  <!-- Iconos SVG reutilizables -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+      <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+      <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+      <symbol id="i-fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5v1.5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7.5M12 12v4.5"/></symbol>
+      <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+      <symbol id="i-repo" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio" aria-label="Portafolio de maxiusofmaximus, volver al inicio">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span class="brand-text">maxiusofmaximus</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#destacados">Destacados</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#cifras">Cifras</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn-ghost btn-sm header-github" href="https://github.com/maxiusofmaximus" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Portafolio de proyectos · GitHub</p>
+          <h1>Del código a <span class="grad">productos que <span class="nowrap">funcionan.</span></span></h1>
+          <p class="lead">
+            Una colección viva de lo que se construye en
+            <a href="https://github.com/maxiusofmaximus" target="_blank" rel="noopener">@maxiusofmaximus</a>:
+            agentes de IA, videojuegos, herramientas de seguridad y aplicaciones de escritorio y web.
+            <strong>64 repositorios públicos</strong>, explicados uno por uno.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#proyectos">
+              Explorar proyectos
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/maxiusofmaximus" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+              Ver perfil en GitHub
+            </a>
+          </div>
+          <dl class="hero-stats" id="hero-stats">
+            <div><dt>Repositorios</dt><dd data-stat="repos">64</dd></div>
+            <div><dt>Lenguajes</dt><dd data-stat="langs">16</dd></div>
+            <div><dt>Actividad</dt><dd data-stat="years">2022–2026</dd></div>
+            <div><dt>Demos y sitios</dt><dd data-stat="demos">9</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="terminal">
+            <div class="term-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="term-title">~/portafolio-maxius</span>
+            </div>
+            <pre class="term-body" aria-label="Resumen del portafolio en formato terminal"><span class="t-prompt">$</span> gh repo list maxiusofmaximus --limit 100
+<span class="t-dim">Cargando repositorios públicos…</span>
+<span class="t-ok">✓</span> <span data-term="repos">64</span> proyectos · <span data-term="langs">16</span> lenguajes · <span data-term="cats">6</span> categorías
+<span class="t-prompt">$</span> ./explorar --desde 2022 --hasta 2026
+<span class="t-ok">✓</span> <span data-term="demos">9</span> demos y sitios en vivo
+<span class="t-accent">→</span> listo para explorar<span class="t-caret" aria-hidden="true"></span></pre>
+          </div>
+          <div class="orbit orbit-a" aria-hidden="true"></div>
+          <div class="orbit orbit-b" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="wrap hero-marquee" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ DESTACADOS ══════════ -->
+    <section class="section" id="destacados">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num">01</p>
+          <div>
+            <h2>Proyectos destacados</h2>
+            <p class="section-sub">Seis apuestas recientes que resumen bien el tipo de cosas que se construyen aquí.</p>
+          </div>
+        </div>
+        <div class="featured-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════ TODOS LOS PROYECTOS ══════════ -->
+    <section class="section section-alt" id="proyectos">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num">02</p>
+          <div>
+            <h2>Todos los proyectos</h2>
+            <p class="section-sub">Los 64 repositorios públicos, con búsqueda y filtros por categoría y lenguaje. Cada tarjeta enlaza al código en GitHub.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input
+              id="search"
+              type="search"
+              placeholder="Buscar por nombre, lenguaje o tema… (p. ej. «IA», «Laravel», «Unity»)"
+              aria-label="Buscar proyectos"
+              autocomplete="off"
+              spellcheck="false">
+            <button class="search-clear" id="search-clear" type="button" aria-label="Borrar búsqueda" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+            </button>
+          </div>
+          <div class="selects">
+            <label class="select">
+              <span>Lenguaje</span>
+              <select id="lang-filter" aria-label="Filtrar por lenguaje"></select>
+            </label>
+            <label class="select">
+              <span>Ordenar por</span>
+              <select id="sort" aria-label="Ordenar proyectos">
+                <option value="recent">Más recientes</option>
+                <option value="featured">Destacados primero</option>
+                <option value="name">Nombre (A–Z)</option>
+                <option value="stars">Más estrellas</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="pills" id="cat-pills" role="group" aria-label="Filtrar por categoría"></div>
+
+        <div class="results-bar">
+          <p id="results" aria-live="polite">Cargando proyectos…</p>
+          <button class="link-btn" id="reset" type="button" hidden>Limpiar filtros</button>
+        </div>
+
+        <div class="cards-grid" id="projects-grid"></div>
+
+        <div class="empty-state" id="empty" hidden>
+          <div class="empty-icon" aria-hidden="true"><svg class="icon"><use href="#i-search"/></svg></div>
+          <h3>Ningún proyecto coincide con esa búsqueda</h3>
+          <p>Prueba con otra palabra, cambia el lenguaje o quita los filtros.</p>
+          <button class="btn btn-primary btn-sm" id="empty-reset" type="button">Ver todos los proyectos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ CIFRAS ══════════ -->
+    <section class="section" id="cifras">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num">03</p>
+          <div>
+            <h2>El perfil en cifras</h2>
+            <p class="section-sub">Una radiografía rápida de los repositorios públicos: cuándo se crearon, con qué lenguajes y cómo se reparten.</p>
+          </div>
+        </div>
+
+        <div class="insights">
+          <article class="panel">
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-repo"/></svg> Repositorios por año de creación</h3>
+            <div class="bars" id="year-bars" role="img" aria-label="Gráfico de repositorios creados por año"></div>
+          </article>
+          <article class="panel">
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Lenguajes principales</h3>
+            <div class="bars bars-lang" id="lang-bars" role="img" aria-label="Gráfico de repositorios por lenguaje"></div>
+          </article>
+          <article class="panel panel-wide">
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Reparto por categoría</h3>
+            <div class="cat-breakdown" id="cat-breakdown"></div>
+          </article>
+        </div>
+
+        <div class="about">
+          <div>
+            <h3>Sobre este portafolio</h3>
+            <p>
+              Sitio estático hecho a mano con HTML, CSS y JavaScript puro, sin frameworks, sin fuentes externas y sin
+              peticiones a terceros: carga rápido y funciona aunque se abra desde el disco. Los datos salen de la
+              API pública de GitHub (instantánea del <strong>28 de diciembre de 2026</strong>) y las descripciones
+              están redactadas en español a partir de cada repositorio y su documentación.
+            </p>
+            <p>
+              Los enlaces «demo» y «documentación» se comprobaron uno a uno ese mismo día; si una web no respondía, la
+              tarjeta solo enlaza al repositorio. <code>winget-pkgs</code> aparece marcado como fork porque pertenece
+              al proyecto comunitario de Microsoft. El código de este sitio está en
+              <a href="https://github.com/tester-excubia/portafolio-maxius" target="_blank" rel="noopener">tester-excubia/portafolio-maxius</a>
+              y el perfil completo, en
+              <a href="https://github.com/maxiusofmaximus" target="_blank" rel="noopener">github.com/maxiusofmaximus</a>.
+            </p>
+          </div>
+          <ul class="about-facts">
+            <li><strong data-about="repos">64</strong><span>repositorios públicos</span></li>
+            <li><strong data-about="own">63</strong><span>propios + 1 fork</span></li>
+            <li><strong data-about="langs">16</strong><span>lenguajes detectados</span></li>
+            <li><strong data-about="cats">6</strong><span>categorías temáticas</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand brand-sm" href="#inicio" aria-label="Volver arriba">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span class="brand-text">maxiusofmaximus</span>
+      </a>
+      <p class="footer-note">Portafolio estático publicado con GitHub Pages · Datos públicos de GitHub · 2026</p>
+      <div class="footer-links">
+        <a href="https://github.com/maxiusofmaximus" target="_blank" rel="noopener">Perfil de GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+        <a href="#top">Volver arriba <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript">Este portafolio necesita JavaScript para mostrar los proyectos. Puedes verlos todos en
+      <a href="https://github.com/maxiusofmaximus">github.com/maxiusofmaximus</a>.</div>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
